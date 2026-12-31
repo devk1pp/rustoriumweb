@@ -1,11 +1,9 @@
-// Set absolute HTTPS URLs here. Publish only verified downloads.
-// A release needs status 'published', a version and at least one download URL.
 window.Rustorium = {
-  repositoryUrl: '',
+  repositoryUrl: 'https://github.com/devk1pp/rustorium',
   installerUrl: '',
   portableUrl: '',
   privacyUrl: '',
   licenseUrl: '',
-  version: '',
+  version: '0.1.0',
   status: 'development'
 }
