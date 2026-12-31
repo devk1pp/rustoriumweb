@@ -1,9 +1,9 @@
 window.Rustorium = {
-  repositoryUrl: 'https://github.com/devk1pp/rustorium',
+  repositoryUrl: 'https://github.com/devk1pp/Rustorium',
   installerUrl: '',
   portableUrl: '',
   privacyUrl: '',
-  licenseUrl: '',
-  version: '0.1.0',
+  licenseUrl: 'https://github.com/devk1pp/Rustorium/blob/main/LICENSE',
+  version: '',
   status: 'development'
 }
