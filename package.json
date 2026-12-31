@@ -1,0 +1,1 @@
+{"name":"rustorium-web","private":true,"type":"module","scripts":{"start":"node tests/serve.mjs","test":"node tests/check.mjs"},"devDependencies":{"animejs":"4.2.2","esbuild":"0.27.2","playwright":"1.65.2","sharp":"0.34.5"}}

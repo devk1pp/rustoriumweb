@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101113">
+  <script>
+    {
+      const root = document.documentElement
+      let choice, locale
+      try {
+        choice = localStorage.getItem('rustorium-theme')
+        locale = localStorage.getItem('rustorium-language')
+      } catch {}
+      if (choice === 'light' || choice === 'dark') root.dataset.preference = choice
+      root.dataset.theme = root.dataset.preference || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      root.lang = ['ru', 'en'].includes(locale) ? locale : /^ru\b/i.test(navigator.language) ? 'ru' : 'en'
+    }
+  </script>
+  <title data-ru="Rustorium — браузер на Chromium для Windows">Rustorium — Chromium browser for Windows</title>
+  <meta name="description" content="Rustorium is a Chromium-based browser for Windows x64 with experimental tab management in Rust." data-ru="Rustorium — браузер на базе Chromium для Windows x64 с экспериментальным управлением вкладками на Rust.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rustorium">
+  <meta property="og:title" content="Rustorium — Chromium browser for Windows">
+  <meta property="og:description" content="A Chromium-based Windows browser with experimental tab management in Rust.">
+  <meta property="og:image" content="./assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The copper Rustorium mark above a mountain range at sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rustorium — Chromium browser for Windows">
+  <meta name="twitter:description" content="A Chromium-based Windows browser with experimental tab management in Rust.">
+  <meta name="twitter:image" content="./assets/share.png">
+  <meta name="twitter:image:alt" content="The copper Rustorium mark above a mountain range at sunset">
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/touch.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/familjen.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/manrope.woff2">
+  <link rel="preload" as="image" type="image/webp" media="(min-width: 701px)" fetchpriority="high" href="./assets/ridge.webp">
+  <link rel="preload" as="image" type="image/webp" media="(max-width: 700px)" fetchpriority="high" href="./assets/ridge-small.webp">
+  <link rel="stylesheet" href="./css/site.css">
+  <script defer src="./config.js"></script>
+  <script type="module" src="./js/site.js"></script>
+</head>
+<body>
+  <header id="masthead">
+    <nav aria-label="Main" data-aria-ru="Главное меню">
+      <a class="brand" href="./" aria-label="Rustorium home" data-aria-ru="Rustorium, на главную">
+        <img src="./assets/rustorium.svg" width="32" height="32" alt=""><span>Rustorium</span>
+      </a>
+      <button id="menu-toggle" aria-label="Menu" data-aria-ru="Меню" aria-controls="sections" aria-expanded="false" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+      <div id="sections">
+        <a data-link="repositoryUrl" role="link" aria-disabled="true">GitHub</a>
+        <a data-link="privacyUrl" role="link" aria-disabled="true" data-ru="Конфиденциальность">Privacy</a>
+        <a data-link="licenseUrl" role="link" aria-disabled="true" data-ru="Лицензия">License</a>
+        <span id="nav-line" aria-hidden="true"></span>
+      </div>
+      <div class="nav-actions">
+        <button id="language" type="button" aria-label="Switch to Russian" hidden>RU</button>
+        <button data-aria-ru="Тёмная тема сайта" id="site-theme" type="button" aria-label="Dark site theme" aria-pressed="false" hidden>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+          </svg>
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+          </svg>
+        </button>
+        <a class="nav-release" role="link" aria-disabled="true" aria-label="Download for Windows" data-aria-ru="Скачать для Windows" aria-describedby="hero-status">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zm8.5 0H16V16H8.5z"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="stage">
+      <div class="orbit" aria-hidden="true">
+        <svg viewBox="0 0 1440 760" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="blade" x1="0" x2=".8" y1=".85" y2=".05">
+              <stop stop-color="var(--base)"/>
+              <stop offset=".32" stop-color="var(--bronze)"/>
+              <stop offset=".525" stop-color="var(--foil)"/>
+              <stop offset=".605" stop-color="var(--reflect)"/>
+              <stop offset=".745" stop-color="var(--foil)"/>
+              <stop offset="1" stop-color="var(--base)" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="rim" x1=".2" y1="1" x2=".65" y2=".06">
+              <stop stop-color="var(--bronze)" stop-opacity="0"/>
+              <stop offset=".4" stop-color="var(--glint)"/>
+              <stop offset=".75" stop-color="var(--foil)"/>
+              <stop offset="1" stop-color="var(--bronze)" stop-opacity="0"/>
+            </linearGradient>
+            <path id="sweep" d="M 560 -92 C 223 27 -97 213 98 483 L 375 818" pathLength="100"/>
+            <g id="blade-face">
+              <path d="M560 -92 C223 27 -97 213 98 483 L375 818 H-150 V342 C-126 109 268 -48 560 -92Z" fill="url(#blade)"/>
+              <path d="M 425 -66 C 85 48 -120 229 -20 406 L 207 760 L -150 740 V0 Z" fill="var(--base)" opacity=".55"/>
+              <use href="#sweep" fill="none" stroke="url(#rim)" stroke-width="2"/>
+              <use href="#sweep" transform="translate(-19 -1)" fill="none" stroke="url(#rim)" stroke-width="1" opacity=".45"/>
+              <use href="#sweep" transform="translate(40 14)" fill="none" stroke="url(#rim)" stroke-width="1" opacity=".48"/>
+            </g>
+          </defs>
+          <g class="wing">
+            <use href="#blade-face"/>
+            <use href="#sweep" class="spark"/>
+          </g>
+          <g class="wing wing-east">
+            <path id="return-edge" pathLength="100" d="M1670 -72 C1295 42 1500 319 1140 492 L840 640" fill="none"/>
+            <path d="M1670 -72 C1295 42 1500 319 1140 492 L840 640 L1730 735 Z" fill="url(#blade)" transform="translate(3 0)"/>
+            <path d="M1630 10 Q1460 445 1130 566 L1780 522 Z" fill="var(--base)" opacity=".55"/>
+            <use href="#return-edge" stroke="url(#rim)" stroke-width="2"/>
+            <use href="#return-edge" stroke="url(#rim)" transform="translate(-38 -4)" opacity=".42"/>
+            <use href="#return-edge" stroke="url(#rim)" transform="translate(15 5)" opacity=".6"/>
+            <use href="#return-edge" class="spark"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ridge" aria-hidden="true"></div>
+      <div class="intro">
+        <img class="hero-mark" src="./assets/rustorium.svg" width="128" height="128" alt="">
+        <h1>Rustorium</h1>
+        <p class="description" data-ru="Браузер на базе Chromium с экспериментальным управлением вкладками на Rust.">A Chromium-based browser with experimental tab management in Rust.</p>
+        <div class="actions">
+          <a class="button primary" id="download" role="link" aria-disabled="true" aria-describedby="hero-status">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+            <span data-ru="Скачать для Windows">Download for Windows</span>
+          </a>
+          <a class="button secondary" id="github" data-link="repositoryUrl" role="link" aria-disabled="true">
+            <span data-ru="Открыть на GitHub">View on GitHub</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+          </a>
+        </div>
+        <p class="status" id="hero-status" role="status">Windows x64 · In development</p>
+        <a id="portable" hidden data-ru="Скачать портативную версию">Download portable edition</a>
+      </div>
+  </main>
+</body>
+</html>
