@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="name">
+  <title id="name">Rustorium</title>
+  <!-- All three seams are tangents to the 64-unit hub. -->
+  <defs>
+    <linearGradient id="top" x1="0" x2="0.9" y1="0.8" y2="0">
+      <stop stop-color="#8d351c"/><stop offset="1" stop-color="#ce5d2b"/>
+    </linearGradient>
+    <linearGradient id="left" x1=".8" y1="1" x2=".2" y2=".1">
+      <stop stop-color="#401f18"/><stop offset="1" stop-color="#83432c"/>
+    </linearGradient>
+    <linearGradient id="right" x2=".45" y2="1">
+      <stop stop-color="#e4874d"/><stop offset="1" stop-color="#ab461d"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="128" fill="url(#left)"/>
+  <path d="M17.149 64A128 128 0 0 1 238.851 64L128 129 72.574 160Z" fill="url(#top)"/>
+  <path d="M128 64H238.851A128 128 0 0 1 128 256L183.426 160 128 128Z" fill="url(#right)"/>
+  <circle fill="#efb48a" cx="128" cy="128" r="64"/>
+  <circle fill="#422b25" cx="128" cy="128" r="52"/>
+</svg>
